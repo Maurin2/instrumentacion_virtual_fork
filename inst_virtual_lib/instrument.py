@@ -17,11 +17,6 @@ class Instrument:
         self.COMMAND_ID = "*IDN?"  # "ID?;"
         self.COMMAND_COMM_ADDRESS = ""
 
-        # TODO: Checkear si el handler es de tipo X11
-        # if ....
-        self.connector_is_usb = True
-        # else:
-        # self.connector_is_usb = False
         self.instrument_handle = instrument_handle
 
         # Hacemos un query del ID y lo guardamos
@@ -58,8 +53,4 @@ class Instrument:
     def read_bytes(self, bytes_read, break_term=True):
         """Implement visa read bytes command"""
 
-        return (
-            self.instrument_handle.read_bytes(bytes_read, break_on_termchar=break_term)
-            if self.connector_is_usb
-            else self.instrument_handle.read_raw()
-        )
+        return self.instrument_handle.read_bytes(bytes_read, break_on_termchar=break_term)

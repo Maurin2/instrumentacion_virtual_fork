@@ -682,6 +682,8 @@ class SDS2102(Osciloscopio):
 
 class RigolDs2202(Osciloscopio):
     def __init__(self, handler):
+        # El DS2202 no responde si el comando termina en "\r\n" (default de pyvisa).
+        handler.write_termination = "\n"
         super().__init__(handler)
 
         self.SET_CH1_VDIV = "CHAN1:SCAL {}"
